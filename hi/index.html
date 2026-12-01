@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0c0908" />
+    <!-- Same preview card as the main page when the link is sent in a DM -->
+    <meta name="description" content="A film that hasn't started yet. Headphones on." />
+    <meta property="og:title" content="For Nare" />
+    <meta property="og:description" content="A film that hasn't started yet. Headphones on." />
+    <meta property="og:type" content="website" />
+    <title>For Nare</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <!-- for-nare.com/hi is the link to send her: hop to the film with the ?hi
+         marker, which sends the "opened the link" notification and is then
+         stripped from the address bar. -->
+    <script>
+      location.replace("/?hi" + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/?hi" /></noscript>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0c0908;
+      }
+    </style>
+  </head>
+  <body></body>
+</html>
