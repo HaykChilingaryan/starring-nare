@@ -15,7 +15,7 @@ window.FILM_CONFIG = {
   phone: "",
 
   // Push notifications through ntfy.sh: when the ticket QR is scanned, when she
-  // opens the link https://for-nare.com/?from=aram, and when she taps
+  // opens the link https://for-nare.com/?hi, and when she taps
   // "Message Aram on Instagram" or his @handle.
   // To get it: install the free "ntfy" app, tap +, and subscribe to this topic.
   // Leave empty to turn notifications off.

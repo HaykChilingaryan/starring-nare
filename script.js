@@ -180,10 +180,10 @@
   }
 
   // Tagged ways in: the ticket's QR code points to /?qr, and the link to send her
-  // is /?from=aram. On arrival: notify once per browser session, then strip the
-  // marker so a reload or a re-shared link doesn't re-send. A plain for-nare.com
-  // visit (like testing it yourself) sends nothing.
-  const ARRIVALS = { qr: "scan", from: "link" };
+  // is /?hi (/?from=aram still works too). On arrival: notify once per browser
+  // session, then strip the marker so a reload or a re-shared link doesn't
+  // re-send. A plain for-nare.com visit (like testing it yourself) sends nothing.
+  const ARRIVALS = { qr: "scan", hi: "link", from: "link" };
   function noteArrival() {
     const params = new URLSearchParams(location.search);
     const marker = Object.keys(ARRIVALS).find((m) => params.has(m));
