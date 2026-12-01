@@ -61,7 +61,10 @@ When she taps "Message Aram on Instagram" (or his @handle), the page sends a pus
 2. Tap **+**, enter the topic from `notifyTopic` in `config.js`, and subscribe.
 
 It also fires when someone opens the site from the ticket's QR code (the QR
-points to `/?qr`; the marker is stripped from the address bar right away).
+points to `/?qr`), and when someone opens the link to send her,
+`https://for-nare.com/?from=aram`. Either marker is stripped from the address bar
+right away. A plain `for-nare.com` visit sends nothing, so you can test freely.
+Only the event is sent: no IP address, location or device info.
 Anyone subscribed to that topic gets it, so both of you can. The topic name is the
 only key, so don't share it. Set `notifyTopic` to `""` to turn this off.
 

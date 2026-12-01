@@ -158,6 +158,11 @@
         tags: "tickets,clapper",
         body: `Someone just opened ${location.host} from the ticket's QR code. Probably ${name}.`,
       },
+      link: {
+        title: `${name} opened the link!`,
+        tags: "clapper,love_letter",
+        body: `Someone just opened the ${location.host} link ${sender || "you"} sent. Probably ${name}.`,
+      },
     };
     const k = kinds[kind];
     const params = new URLSearchParams({ title: k.title, tags: k.tags, priority: "high" });
@@ -174,12 +179,16 @@
     }
   }
 
-  // The ticket's QR code points to /?qr. On arrival: notify once per browser
-  // session, then strip the marker so a reload or a shared link doesn't re-send.
-  function noteQrScan() {
+  // Tagged ways in: the ticket's QR code points to /?qr, and the link to send her
+  // is /?from=aram. On arrival: notify once per browser session, then strip the
+  // marker so a reload or a re-shared link doesn't re-send. A plain for-nare.com
+  // visit (like testing it yourself) sends nothing.
+  const ARRIVALS = { qr: "scan", from: "link" };
+  function noteArrival() {
     const params = new URLSearchParams(location.search);
-    if (!params.has("qr")) return;
-    params.delete("qr");
+    const marker = Object.keys(ARRIVALS).find((m) => params.has(m));
+    if (!marker) return;
+    Object.keys(ARRIVALS).forEach((m) => params.delete(m));
     const rest = params.toString();
     try {
       history.replaceState(null, "", location.pathname + (rest ? `?${rest}` : "") + location.hash);
@@ -188,12 +197,12 @@
     }
     let alreadySent = false;
     try {
-      alreadySent = sessionStorage.getItem("qr-notified") === "1";
-      sessionStorage.setItem("qr-notified", "1");
+      alreadySent = sessionStorage.getItem(`${marker}-notified`) === "1";
+      sessionStorage.setItem(`${marker}-notified`, "1");
     } catch {
       /* private mode etc. still sends once per page load */
     }
-    if (!alreadySent) notify("scan");
+    if (!alreadySent) notify(ARRIVALS[marker]);
   }
 
   function setupPostcard() {
@@ -594,7 +603,7 @@
   });
 
   applyConfig();
-  noteQrScan();
+  noteArrival();
   setupPostcard();
   watchEnding();
   loadYouTube();
